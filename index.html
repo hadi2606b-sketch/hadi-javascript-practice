@@ -1,106 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-
 <body>
-    <!-- <script src="./"></script> -->
-    <script>
+    <h1>image slider</h1>
 
+    <style>
+        h1{
+            padding-top: 10px;
+            text-align: center;
+        }
 
-        // document.write("hadi") //
-        // console.log(name) // data ko print karnay kay liya
-        // alert("my name is hadi") //
+        button{
+            margin-left: 20px;
+        }
 
-        //variables// variable ma data store hota hai 
-        // var , let , const // types of variable
+        .hide{
+            display: none;
+        }
+    </style>
 
-        //var : override hota hai
-        //let : same var ko change kar kay reassign kartha hai
-        //const : iska data const hota hai jasay pi ki value
+    <div class="button">
+        <button onclick="filterimages('all')">All</button>
+        <button onclick="filterimages('cars')">Cars</button>
+        <button onclick="filterimages('bike')">Bike</button>
+        <button onclick="filterimages('cycle')">Cycle</button>
+        <button onclick="filterimages('scooter')">Scooter</button>
+    </div>
 
-        /*    var name = "hadi"
-             var age = 16
-             console.log(name,age)
-             
+    <div style="padding: 10px;">
+        <img class="item cars"  src="./images/car 1.jfif" alt="" style="width: 400px; height: 250px;">
+        <img  class="item cars" src="./images/car 2.jfif" alt=""style="width: 400px; height: 250px;">
+        <img class="item cars" src="./images/car 3.jfif" alt=""style="width: 400px; height: 250px;">
+
+        <!-- bikes -->
+        <img class="item bike" src="./images/bike 1.jfif " alt="" style="width: 400px; height: 250px;">
+        <img class="item bike"  src="./images/bike 2.jfif " alt=""style="width: 400px; height: 250px;">
+        <img class="item bike" src="./images/bike 3.jfif " alt=""style="width: 400px; height: 250px;">
+
+        <!-- cycle -->
+        <img class="item cycle" src="./images/cycle 1.jfif " alt="" style="width: 400px; height: 250px;">
+        <img class="item cycle"  src="./images/cycle 2.jfif" alt=""style="width: 400px; height: 250px;">
+        <img class="item cycle" src="./images/cycle 3.jfif " alt=""style="width: 400px; height: 250px;">
         
-             var name = "ali"
-             console.log(name) */
-
-        /*   let age = 20 
-             age = 22
-             console.log(age)
-             console.log(age) */
-
-
-
-
-        //datatypes //
-        // string, Integer, boolean, bigint, Object 
-
-        //string : koi bhi word,text ko bolthay hai
-
-        let name = "hadi" //string
-        let age = 16  //number 
-        let y = BigInt(12222222)  //bigint
-        let istatus = true  //boolean
-        let a = null  // object
-
-        console.log(typeof (name)) // datatype dekhnay kay liya
-        console.log(typeof (age))  // datatype dekhnay kay liya
-        console.log(typeof (y))  // datatype dekhnay kay liya
-        console.log(typeof (istatus))  // datatype dekhnay kay liya
-        console.log(typeof (a))  // datatype dekhnay kay liya
-
-
-
-        //operators : types of operators
-
-        //arithmatic operator
-
-        let num1 = 10
-        let num2 = 20
-
-        console.log(num1 + num2)
-        console.log(num1 - num2)
-        console.log(num1 * num2)
-        console.log(num1 / num2)
-        console.log(num1 % num2)
-
-        //assignment operator
-
-        console.log(num1 > num2)
-        console.log(num1 < num2)
-        console.log(num1 = num2)
-        console.log(num1 == num2)
-        console.log(num1 === num2)
-
-        //example
-        // 5 == 5        // true (same type and value)
-        // "5" == 5      // true (string "5" converts to number 5)
-        // 0 == false    // true (boolean false converts to number 0)
-        // "" == 0       // true (empty string converts to number 0)
-        // null == undefined // true (special rule in JavaScript)
-
-
-        //logical operator
-
-        // OR , AND , NOT
-        //AND: agar dono value true  ho to wo return kartah hai
-        //OR : agar aik operand ya value true ho to return kartha hai
-        //NOT : ya reverse kartha hai true ho to false, false ho to true.
-
-
-        //example 
-        // AND  &&
-        console.log(num1 > num2 && num1 < num2)
-        // OR ||
-      
+        <!-- scooter -->
+         <img class="item scooter" src="./images/scooter.jfif " alt="" style="width: 400px; height: 250px;">
+        <img class="item scooter"  src="./images/images 2.jfif" alt=""style="width: 400px; height: 250px;">
+        <img class="item scooter" src="./images/2.jfif " alt=""style="width: 400px; height: 250px;">
+    </div>
+    <script>
+        function filterimages(category){
+            let images = document.querySelectorAll('.item')
+            images.forEach((Element)=>{
+                if(category ==="all"){
+                    Element.classList.remove('hide')
+                }
+                else if(Element.classList.contains(category)){
+                    Element.classList.remove('hide')
+                }
+                else{
+                    Element.classList.add('hide')
+                }
+            })
+        }
     </script>
 </body>
-
 </html>
